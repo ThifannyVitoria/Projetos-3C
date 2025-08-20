@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Old Game</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    background-color: #d2b48c;
+    color: #3e2723;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .tela {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-image: url('https://i.imgur.com/WoCw3C7.jpg');
+    background-size: cover;
+  }
+
+  .tela.ativa {
+    display: flex;
+  }
+
+  h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px #000;
+    margin-bottom: 20px;
+    color: #fff8dc;
+  }
+
+  button {
+    font-size: 1.2rem;
+    padding: 10px 20px;
+    background-color: #8b4513;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 2px 2px 4px #000;
+  }
+
+  button:hover {
+    background-color: #a0522d;
+  }
+
+  .tabuleiro {
+    display: grid;
+    margin-top: 20px;
+    border: 5px solid #3e2723;
+    background-color: #deb887;
+  }
+
+  .casa {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  .claro { background-color: #f5deb3; }
+  .escuro { background-color: #8b4513; color: white; }
+
+  #jogo-da-velha .casa { background-color: #deb887; border: 1px solid #3e2723; font-size: 2rem; }
+
+</style>
+</head>
+<body>
+
+<!-- Tela Inicial -->
+<div id="tela-inicial" class="tela ativa">
+  <h1 id="titulo-inicial">Old Game</h1>
+  <button id="btn-start" onclick="mostrarMenu()">Start</button>
+</div>
+
+<!-- Menu -->
+<div id="tela-menu" class="tela">
+  <h1 id="titulo-menu">Menu</h1>
+  <button class="opcao-jogo" onclick="abrirJogo('xadrez')">Xadrez</button>
+  <button class="opcao-jogo" onclick="abrirJogo('jogo-da-velha')">Jogo da Velha</button>
+  <button class="opcao-jogo" onclick="abrirJogo('damas')">Damas</button>
+  <button onclick="voltarTelaInicial()">Voltar</button>
+</div>
+
+<!-- Jogo da Velha -->
+<div id="jogo-da-velha" class="tela">
+  <h1>Jogo da Velha</h1>
+  <div id="tabuleiro-velha" class="tabuleiro" style="grid-template-columns: repeat(3, 80px); grid-template-rows: repeat(3, 80px);"></div>
+  <button onclick="voltarMenu()">Voltar ao Menu</button>
+</div>
+
+<!-- Damas -->
+<div id="damas" class="tela">
+  <h1>Damas</h1>
+  <div id="tabuleiro-damas" class="tabuleiro" style="grid-template-columns: repeat(8, 60px); grid-template-rows: repeat(8, 60px);"></div>
+  <button onclick="voltarMenu()">Voltar ao Menu</button>
+</div>
+
+<!-- Xadrez -->
+<div id="xadrez" class="tela">
+  <h1>Xadrez</h1>
+  <div id="tabuleiro-xadrez" class="tabuleiro" style="grid-template-columns: repeat(8, 60px); grid-template-rows: repeat(8, 60px);"></div>
+  <button onclick="voltarMenu()">Voltar ao Menu</button>
+</div>
+
+<script>
+  // Animações iniciais
+  window.onload = () => {
+    anime({
+      targets: '#titulo-inicial',
+      opacity: [0, 1],
+      translateY: [-50, 0],
+      duration: 1000,
+      easing: 'easeOutBack'
+    });
+
+    anime({
+      targets: '#btn-start',
+      opacity: [0, 1],
+      translateY: [50, 0],
+      delay: 500,
+      duration: 800,
+      easing: 'easeOutBack'
+    });
+  };
+
+  function mostrarMenu() {
+    transicaoTelas('tela-inicial', 'tela-menu', '#titulo-menu', '.opcao-jogo');
+  }
+
+  function voltarTelaInicial() {
+    transicaoTelas('tela-menu', 'tela-inicial', '#titulo-inicial', '#btn-start');
+  }
+
+  function voltarMenu() {
+    document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+    document.getElementById('tela-menu').classList.add('ativa');
+  }
+
+  function abrirJogo(id) {
+    document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+    document.getElementById(id).classList.add('ativa');
+  }
+
+  function transicaoTelas(origem, destino, tituloDestino, botoesDestino) {
+    anime({
+      targets: '#' + origem,
+      opacity: [1, 0],
+      duration: 500,
+      easing: 'easeInQuad',
+      complete: () => {
+        document.getElementById(origem).classList.remove('ativa');
+        document.getElementById(destino).classList.add('ativa');
+
+        anime({
+          targets: tituloDestino,
+          opacity: [0, 1],
+          translateY: [-50, 0],
+          duration: 800,
+          easing: 'easeOutBack'
+        });
+
+        anime({
+          targets: botoesDestino,
+          opacity: [0, 1],
+          translateY: [50, 0],
+          delay: anime.stagger(200, {start: 200}),
+          duration: 700,
+          easing: 'easeOutBack'
+        });
+      }
+    });
+  }
+
+  // Jogo da Velha
+  let vez = 'X';
+  let velha = Array(9).fill(null);
+  const tabuleiroVelha = document.getElementById('tabuleiro-velha');
+  for (let i = 0; i < 9; i++) {
+    let casa = document.createElement('div');
+    casa.classList.add('casa');
+    casa.onclick = () => {
+      if (!velha[i]) {
+        velha[i] = vez;
+        casa.textContent = vez;
+        vez = vez === 'X' ? 'O' : 'X';
+      }
+    };
+    tabuleiroVelha.appendChild(casa);
+  }
+
+  // Damas
+  const tabuleiroDamas = document.getElementById('tabuleiro-damas');
+  for (let i = 0; i < 64; i++) {
+    let casa = document.createElement('div');
+    casa.classList.add('casa', ((Math.floor(i / 8) + i) % 2 === 0) ? 'claro' : 'escuro');
+    tabuleiroDamas.appendChild(casa);
+  }
+
+  // Xadrez
+  const pecasIniciais = [
+    '♜','♞','♝','♛','♚','♝','♞','♜',
+    '♟','♟','♟','♟','♟','♟','♟','♟',
+    '', '', '', '', '', '', '', '',
+    '', '', '', '', '', '', '', '',
+    '', '', '', '', '', '', '', '',
+    '', '', '', '', '', '', '', '',
+    '♙','♙','♙','♙','♙','♙','♙','♙',
+    '♖','♘','♗','♕','♔','♗','♘','♖'
+  ];
+  const tabuleiroXadrez = document.getElementById('tabuleiro-xadrez');
+  for (let i = 0; i < 64; i++) {
+    let casa = document.createElement('div');
+    casa.classList.add('casa', ((Math.floor(i / 8) + i) % 2 === 0) ? 'claro' : 'escuro');
+    casa.textContent = pecasIniciais[i];
+    tabuleiroXadrez.appendChild(casa);
+  }
+</script>
+
+</body>
+</html>
