@@ -1,0 +1,281 @@
+<!--
+DMC5 Special Edition - Tela Inicial estilo RPG Maker (single-file HTML)
+- Usa Anime.js para animações.
+- Arraste para um servidor local ou abra diretamente no navegador.
+- Imagens/sons são placeholders; substitua pelos seus assets.
+
+Teclas:
+- ↑/↓ ou W/S: navegar
+- Enter / Z: selecionar
+- Esc / X: voltar
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Devil May Cry V - Special Edition (RPG Maker Style) - Tela Inicial</title>
+
+  <!-- Fonte estilo pixel/RPG -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <!-- Anime.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+  <style>
+    :root{
+      --bg-dark:#0b0b0f;
+      --panel:#0f1720;
+      --accent:#ff355e; /* vermelho DMC */
+      --text:#e6eef6;
+      --muted:#9aa7b4;
+    }
+    html,body{height:100%;margin:0;font-family:'Press Start 2P', monospace;background:linear-gradient(180deg,var(--bg-dark) 0%, #07101a 60%);color:var(--text);}
+
+    /* Background artwork placeholder */
+    .bg-art{
+      position:fixed;inset:0;z-index:0;overflow:hidden;opacity:0.25;filter:grayscale(20%) blur(2px);
+      background-position:center;background-size:cover;background-repeat:no-repeat;
+      background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1560&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder');
+    }
+
+    /* Container central com borda RPG */
+    .container{position:relative;z-index:2;max-width:960px;margin:40px auto;padding:28px;background:rgba(10,12,16,0.55);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,0.7);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,0.04)}
+
+    .header{display:flex;align-items:center;gap:18px}
+    .logo{
+      width:160px;height:160px;border-radius:10px;background:linear-gradient(135deg,#1b1f2a,#2a1a2a);display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,255,255,0.03);
+      box-shadow: inset 0 -10px 40px rgba(0,0,0,0.6);
+    }
+    .logo h1{margin:0;font-size:20px;color:var(--accent);letter-spacing:1px}
+
+    .title-block{flex:1}
+    .game-title{font-size:28px;color:var(--accent);margin:0 0 6px 0;text-shadow:0 6px 18px rgba(255,53,94,0.08)}
+    .subtitle{font-size:10px;color:var(--muted);margin:0}
+
+    /* Menu estilo RPG Maker */
+    .menu-panel{display:flex;gap:20px;margin-top:22px}
+    .left{width:60%}
+    .right{width:40%;display:flex;flex-direction:column;gap:12px}
+
+    .menu-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+    ul.menu{list-style:none;padding:8px;margin:0}
+    ul.menu li{padding:12px 14px;margin:6px 0;border-radius:6px;background:rgba(0,0,0,0.25);cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:transform .12s}
+    ul.menu li.selected{background:linear-gradient(90deg,rgba(255,53,94,0.12),rgba(255,255,255,0.02));transform:scale(1.01);box-shadow:0 8px 24px rgba(255,53,94,0.03)}
+    ul.menu li span.label{font-size:12px}
+    ul.menu li span.hint{font-size:10px;color:var(--muted)}
+
+    .flavor{font-size:11px;color:var(--muted);padding:10px;border-radius:6px;background:rgba(0,0,0,0.18)}
+
+    /* Footer small */
+    .footer{margin-top:18px;font-size:10px;color:var(--muted);display:flex;justify-content:space-between}
+
+    /* Decorative sparkles */
+    .sparkles{position:absolute;inset:0;pointer-events:none;z-index:1}
+    .spark{position:absolute;width:8px;height:8px;border-radius:50%;background:linear-gradient(45deg,var(--accent),#ffd166);box-shadow:0 0 12px rgba(255,85,120,0.8);opacity:0}
+
+    /* Responsive tweaks */
+    @media (max-width:720px){.container{margin:18px;padding:16px}.logo{width:96px;height:96px}.game-title{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="bg-art" id="bgArt"></div>
+
+  <div class="container" role="application" aria-label="Tela inicial estilo RPG Maker">
+    <div class="header">
+      <div class="logo" id="logo">
+        <h1>DMC V<span style="font-size:10px;color:#fff;display:block">Special</span></h1>
+      </div>
+      <div class="title-block">
+        <h2 class="game-title" id="gameTitle">DEVIL MAY CRY V — SPECIAL EDITION</h2>
+        <p class="subtitle">Estilo RPG Maker • Tela Inicial — Animação com Anime.js</p>
+      </div>
+    </div>
+
+    <div class="menu-panel">
+      <div class="left menu-card">
+        <ul class="menu" id="mainMenu">
+          <li data-action="continue"><span class="label">Continuar</span><span class="hint">Salvar 1</span></li>
+          <li data-action="new"><span class="label">Novo Jogo</span><span class="hint">Começar aventura</span></li>
+          <li data-action="load"><span class="label">Carregar</span><span class="hint">Abrir arquivo</span></li>
+          <li data-action="options"><span class="label">Opções</span><span class="hint">Áudio / Controles</span></li>
+          <li data-action="exit"><span class="label">Sair</span><span class="hint">Fechar jogo</span></li>
+        </ul>
+      </div>
+
+      <div class="right">
+        <div class="menu-card flavor" id="descBox">Bem-vindo, caçador. Selecione uma opção usando as setas e pressione ENTER.</div>
+        <div class="menu-card">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:11px">Ficha</strong><span style="font-size:10px;color:var(--muted)">Nível 1</span></div>
+          <div style="margin-top:10px;font-size:11px;color:var(--muted)">Dante — Estilo padrão<br>Saúde: ■■■■■■■■■■</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Pressione ENTER para confirmar</div>
+      <div>© Fan remake • Substitua assets para uso pessoal</div>
+    </div>
+
+    <div class="sparkles" id="sparkles"></div>
+  </div>
+
+  <script>
+    // ------- Setup básico -------
+    const menu = document.getElementById('mainMenu');
+    const items = Array.from(menu.querySelectorAll('li'));
+    const desc = document.getElementById('descBox');
+    let current = 0;
+
+    function updateSelection(newIndex){
+      items.forEach((it,i)=>{
+        it.classList.toggle('selected', i===newIndex);
+      });
+      current = newIndex;
+      const action = items[current].dataset.action;
+      // mudar descrição rápida
+      switch(action){
+        case 'continue': desc.textContent = 'Continuar a partir do último save.'; break;
+        case 'new': desc.textContent = 'Iniciar uma nova partida. Progresso anterior não será apagado.'; break;
+        case 'load': desc.textContent = 'Carregar um arquivo de salvamento salvo.'; break;
+        case 'options': desc.textContent = 'Ajustar som, vídeo e controles.'; break;
+        case 'exit': desc.textContent = 'Sair para o desktop.'; break;
+      }
+    }
+
+    // seleção inicial
+    updateSelection(0);
+
+    // navegação por teclado
+    window.addEventListener('keydown', (e)=>{
+      const key = e.key;
+      if(key === 'ArrowUp' || key === 'w' || key === 'W'){
+        updateSelection((current - 1 + items.length) % items.length);
+        e.preventDefault();
+      } else if(key === 'ArrowDown' || key === 's' || key === 'S'){
+        updateSelection((current + 1) % items.length);
+        e.preventDefault();
+      } else if(key === 'Enter' || key === 'z' || key === 'Z'){
+        activate(items[current].dataset.action);
+      } else if(key === 'Escape' || key === 'x' || key === 'X'){
+        // simula voltar
+        desc.textContent = 'Voltar ou fechar menus (nenhum submenu aberto).';
+      }
+    });
+
+    // clique com mouse
+    items.forEach((li, idx)=> li.addEventListener('click', ()=>{ updateSelection(idx); activate(li.dataset.action); }));
+
+    function activate(action){
+      // animação de confirmação rápida
+      anime({
+        targets: items[current],
+        scale:[1.02,1],
+        opacity:[0.9,1],
+        duration:320,
+        easing:'easeOutQuad'
+      });
+
+      // comportamento mock
+      if(action === 'exit'){
+        desc.textContent = 'Saindo... (simulação)';
+        // efeito de fade out na tela
+        anime({targets:'.container',opacity:[1,0],duration:900,delay:200,easing:'easeInOutQuad'});
+      } else {
+        desc.textContent = 'Selecionado: ' + items[current].querySelector('.label').textContent;
+      }
+    }
+
+    // ------- Animações com Anime.js -------
+
+    // Título pulando levemente
+    anime({
+      targets: '#gameTitle',
+      translateY: [0,-6,0],
+      duration: 2200,
+      loop: true,
+      easing: 'easeInOutSine'
+    });
+
+    // Logo rodando e luz passando
+    anime.timeline({loop:true}).add({
+      targets:'#logo',
+      rotate:[-1,1,-1],
+      duration:3000,
+      easing:'easeInOutSine'
+    }).add({
+      targets:'#logo',
+      boxShadow:[ '0 4px 18px rgba(0,0,0,0.4)', '0 18px 60px rgba(255,53,94,0.12)' ],
+      duration:1600,
+      easing:'easeInOutQuad'
+    }, 0);
+
+    // Items entrada stagger
+    anime({
+      targets: '#mainMenu li',
+      translateX: [-24,0],
+      opacity: [0,1],
+      delay: anime.stagger(120, {start: 300}),
+      duration: 700,
+      easing: 'easeOutExpo'
+    });
+
+    // Cria partículas (sparkles)
+    const sparkles = document.getElementById('sparkles');
+    function makeSpark(){
+      const s = document.createElement('div');
+      s.className = 'spark';
+      const left = Math.random()*100;
+      const top = Math.random()*100;
+      s.style.left = left + '%';
+      s.style.top = top + '%';
+      s.style.transform = `translate(-50%,-50%) scale(${0.6 + Math.random()*1.2})`;
+      sparkles.appendChild(s);
+
+      anime({
+        targets: s,
+        opacity: [0,1,0],
+        translateY: [-6 - Math.random()*30, -60 - Math.random()*40],
+        duration: 2200 + Math.random()*1200,
+        easing: 'easeOutQuad',
+        complete: ()=> s.remove()
+      });
+    }
+    // spawn periódicos
+    setInterval(()=>{ if(document.visibilityState === 'visible') makeSpark(); }, 420);
+
+    // Pequeno efeito no background (mudança de imagem leve) - placeholder
+    const bg = document.getElementById('bgArt');
+    const bgImgs = [
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1560&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder',
+      'https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1560&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder2'
+    ];
+    let bi = 0;
+    setInterval(()=>{
+      bi = (bi+1) % bgImgs.length;
+      anime({targets:bg,opacity:[0.18,0.26,0.18],duration:1600,easing:'linear'});
+      bg.style.backgroundImage = `url('${bgImgs[bi]}')`;
+    }, 8000);
+
+    // Acessibilidade: foco visual quando navega com teclado
+    window.addEventListener('keydown', (e)=>{
+      if(['ArrowUp','ArrowDown','w','s','W','S'].includes(e.key)){
+        items[current].focus();
+      }
+    });
+
+    // Small touch support: swipe up/down to change selection
+    let touchStartY = null;
+    window.addEventListener('touchstart', (e)=>{ touchStartY = e.touches[0].clientY; });
+    window.addEventListener('touchend', (e)=>{
+      if(touchStartY === null) return;
+      const delta = e.changedTouches[0].clientY - touchStartY;
+      if(delta < -30) updateSelection((current+1)%items.length);
+      else if(delta > 30) updateSelection((current-1+items.length)%items.length);
+      touchStartY = null;
+    });
+
+    // Dica: substitua os URLs de background, adicione sprites/sons para enriquecer.
+
+  </script>
+</body>
+</html>
